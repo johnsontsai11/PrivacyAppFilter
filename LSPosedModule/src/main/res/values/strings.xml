@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Use innocent-looking names -->
+    <string name="app_name">Privacy App Filter</string>
+    <string name="module_description">Content privacy filtering utilities</string>
+
+    <!-- Xposed scope: hook into system_server and target apps -->
+    <string-array name="xposed_scope">
+        <item>android</item>
+    </string-array>
+</resources>
