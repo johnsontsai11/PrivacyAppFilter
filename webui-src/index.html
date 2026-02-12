@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy App Filter</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 Privacy App Filter</h1>
+            <p>Manage location permissions for Google Play Services</p>
+        </div>
+
+        <div id="status" class="status-container"></div>
+
+        <div class="config-guide" id="configGuide" style="display: none;">
+            <h3>
+                <span id="guideToggle" onclick="toggleGuide()">↓</span>
+                How to Configure
+            </h3>
+            <div class="guide-content">
+                <ol>
+                    <li>Select apps below that should have location access blocked</li>
+                    <li>Click "Save Configuration" button</li>
+                    <li>Reboot your device to apply changes</li>
+                </ol>
+                <p class="note">
+                    <strong>Note:</strong> This affects ALL apps trying to access location through Google Play Services.
+                    Only select apps where you want to block location access.
+                </p>
+            </div>
+        </div>
+
+        <div class="app-section">
+            <h2>Installed Apps</h2>
+            <div class="search-box">
+                <input type="text" id="appSearch" placeholder="Search apps (e.g. Chrome)..." onkeyup="filterApps()">
+            </div>
+            <div id="appList" class="app-list">
+                <p class="loading">Loading app list...</p>
+            </div>
+            <div class="actions">
+                <button id="saveConfigBtn" class="btn-save" onclick="saveConfiguration()">
+                    💾 Save Configuration
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+</html>

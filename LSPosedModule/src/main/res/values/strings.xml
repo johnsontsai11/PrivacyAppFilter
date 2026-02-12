@@ -3,8 +3,8 @@
     <!-- Use innocent-looking names -->
     <string name="app_name">Privacy App Filter</string>
     <string name="module_description">Content privacy filtering utilities</string>
-
-    <!-- Xposed scope: hook into system_server and target apps -->
+    
+    <!-- LSPosed recommended scope: System Framework -->
     <string-array name="xposed_scope">
         <item>android</item>
     </string-array>

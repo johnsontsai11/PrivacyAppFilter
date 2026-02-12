@@ -10,8 +10,8 @@ android {
         applicationId "com.android.content.privacy.filter"
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 210
+        versionName "2.1.0"
 
         // Obfuscate build info
         buildConfigField "String", "MODULE_NAME", '"Privacy App Filter"'
@@ -38,8 +38,51 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
 
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+
+    // Add signing config for debug releases
+    signingConfigs {
+        debug {
+            storeFile file(System.getProperty('user.home') + '/.android/debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false  // Disable for now to avoid issues
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            
+            // Use debug signing for testing
+            signingConfig signingConfigs.debug
+            
+            // Disable debugging in release
+            debuggable false
+            jniDebuggable false
+        }
+        debug {
+            minifyEnabled false
+            debuggable true
+            signingConfig signingConfigs.debug
+        }
+    }
+
     buildFeatures {
         buildConfig true
+        aidl false
+        renderScript false
+        resValues false
+        shaders false
     }
 }
 
