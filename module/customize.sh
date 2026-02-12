@@ -92,6 +92,5 @@ fi
 
 # Set permissions for module scripts
 set_perm_recursive "$MODPATH" 0 0 0755 0644
-set_perm "$MODPATH/service.sh" 0 0 0755
-set_perm "$MODPATH/install_apk.sh" 0 0 0755
+
 set_perm "$MODPATH/customize.sh" 0 0 0755
