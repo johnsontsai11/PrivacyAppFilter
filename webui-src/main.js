@@ -13,9 +13,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     await loadConfiguration();
     await loadAppList();
     
-    // Show guide
-    const guide = document.getElementById('configGuide');
-    if (guide) guide.style.display = 'block';
+    // Show guide - REMOVED
 });
 
 // Load existing configuration from target.txt
@@ -68,7 +66,16 @@ async function loadAppList() {
             }));
         }
         
-        allApps = appEntries.sort((a, b) => a.package.localeCompare(b.package));
+        // Sort: Selected first, then alphabetical
+        allApps = appEntries.sort((a, b) => {
+            const aSelected = selectedPackages.has(a.package);
+            const bSelected = selectedPackages.has(b.package);
+            if (aSelected === bSelected) {
+                return a.package.localeCompare(b.package);
+            }
+            return aSelected ? -1 : 1;
+        });
+
         console.log(`[Apps] ✓ Loaded ${allApps.length} apps`);
         renderAppList(allApps);
         
@@ -189,15 +196,4 @@ window.saveConfiguration = async function() {
     }
 };
 
-// Toggle guide
-window.toggleGuide = function() {
-    const guide = document.getElementById('configGuide');
-    const toggle = document.getElementById('guideToggle');
-    if (guide.querySelector('.guide-content').style.display === 'none') {
-        guide.querySelector('.guide-content').style.display = 'block';
-        toggle.textContent = '↓';
-    } else {
-        guide.querySelector('.guide-content').style.display = 'none';
-        toggle.textContent = '→';
-    }
-};
+
